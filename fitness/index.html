@@ -83,8 +83,8 @@ nav a[aria-current=page]{color:var(--ink);font-weight:700;box-shadow:inset 0 3px
  <div><h2 id="ttl"></h2><div class="wk" id="wk"></div><ul id="exs"></ul>
   <p class="mut" id="tnote" style="margin-top:10px"></p>
   <label id="swapl" style="margin-top:14px"><span id="swapn">今天改练</span><select id="swap"></select></label>
-  <h2 style="margin-top:32px">其他运动</h2><ul id="acts" style="margin-bottom:14px"></ul>
-  <form id="fa"><label class="w">做了什么<input id="an" required maxlength="40" placeholder="例如：跑步机爬坡"></label><label>分钟<input id="am" required type="number" inputmode="numeric" min="1" max="600"></label><label>备注（可不填）<input id="ao" maxlength="60" placeholder="坡度、速度、重量"></label><button>记下</button></form></div>
+  <h2 style="margin-top:32px">运动和重量记录</h2><ul id="acts" style="margin-bottom:14px"></ul>
+  <form id="fa"><label class="w">做了什么<input id="an" required maxlength="40" placeholder="例如：跑步机爬坡"></label><label>分钟（可不填）<input id="am" type="number" inputmode="numeric" min="1" max="600"></label><label>备注（可不填）<input id="ao" maxlength="60" placeholder="5 公斤 × 10 次"></label><button>记下</button></form></div>
  <div><h2>调整计划</h2>
   <p class="mut">换一套模板会替换整周安排。</p><div class="chips" id="tpl"></div>
   <form id="fex"><label class="w">给选中的这天加动作<input id="exn" required maxlength="40" placeholder="例如：跳绳"></label><label>组数或时长<input id="exs2" maxlength="30" placeholder="例如：3 组 × 1 分钟"></label><button>加入</button></form>
@@ -202,6 +202,7 @@ const wl=()=>Object.entries(S.weights).map(([id,w])=>({id,jin:num(w.jin),at:num(
 const plan=()=>S.main.plan?.days?S.main.plan:mk('home');
 const dayDoc=()=>S.days[key(cur())]||{};
 const act=()=>Object.entries(S.acts).map(([id,m])=>({id,...m})).filter(m=>key(num(m.at))===key(cur())).sort((a,b)=>a.at-b.at);
+const mt=a=>num(a.min)?Math.round(a.min)+' 分钟':'';
 const twd=()=>plan().days[dayDoc().wd]?+dayDoc().wd:cur().getDay(),tex=()=>plan().days[twd()].x;
 const ml=()=>Object.entries(S.meals).map(([id,m])=>({id,...m})).filter(m=>key(num(m.at))===key(cur())).sort((a,b)=>a.at-b.at);
 function target(){const p=S.main.profile||{},w=wl()[0];if(!w||!p.sex||!p.age||!p.h)return null;
@@ -219,7 +220,7 @@ function tips(){const o=[],t=target(),w=wl(),m=ml(),k=sum(m,'kcal'),p=sum(m,'pro
  if(!t&&w.length)o.push(['补上身高、年龄和性别','有了这些才能算出适合你的热量；现在还不能判断该减还是该增。']);
  if(t?.note)o.push(['关于目标',t.note]);
  if(ex.length)o.push(left.length?[off?dn()+'还有 '+left.length+' 项没打卡':'今天练：'+left.filter(e=>!/热身|^拉伸$/.test(e.n)).slice(0,4).map(e=>e.n).join('、')||'收尾拉伸','到“训练”页逐项打卡。时间紧就先做前两个动作。']:['训练全部完成','接下来一两小时内正常吃一餐，带上一份蛋白质。']);
- else o.push([dn()+'是休息日',act().length?'已经做了'+act().map(a=>a.name+' '+num(a.min)+' 分钟').join('、')+'。想练力量，到“训练”页选“改练”。':'散散步、早点睡，肌肉在休息时恢复。']);
+ else o.push([dn()+'是休息日',act().length?'已经做了'+act().map(a=>(a.name+' '+mt(a)).trim()).join('、')+'。想练力量，到“训练”页选“改练”。':'散散步、早点睡，肌肉在休息时恢复。']);
  if(!m.length)o.push(['还没有记录饮食','每餐大致按半盘蔬菜、四分之一主食、四分之一蛋白质来搭配。']);
  else if(t){const g=Math.round(t.pr-p),kl=Math.round(t.k-k);
   if(g>10)o.push(['蛋白质还差约 '+g+' 克',g>35?'可以分到剩下的几餐：一份鸡胸肉或鱼，加一杯牛奶或豆浆。':'一杯牛奶加两个鸡蛋，或一块豆腐加一杯豆浆，就差不多了。']);
@@ -257,7 +258,7 @@ function draw(){
  $('swapl').hidden=!same;$('swapn').textContent=dn()+'改练';
  const so='<option value="">按计划来</option>'+[1,2,3,4,5,6,0].filter(i=>i!==c.getDay()&&plan().days[i].x.length).map(i=>`<option value="${i}">周${WD[i]}的内容：${esc(plan().days[i].x.filter(e=>e.n!=='热身').slice(0,3).map(e=>e.n).join('、'))}</option>`).join('');
  if(so!==swo)$('swap').innerHTML=swo=so;$('swap').value=twd()===c.getDay()?'':twd();
- $('acts').innerHTML=act().map(x=>`<li><span class="g">${esc(x.name)}<small>${esc(x.note)}</small></span><b>${Math.round(num(x.min))} 分钟</b><button class="x" data-r="${esc(x.id)}" aria-label="删除 ${esc(x.name)}">×</button></li>`).join('')||'<li>还没有记录。</li>';
+ $('acts').innerHTML=act().map(x=>`<li><span class="g">${esc(x.name)}<small>${esc(x.note)}</small></span><b>${mt(x)}</b><button class="x" data-r="${esc(x.id)}" aria-label="删除 ${esc(x.name)}">×</button></li>`).join('')||'<li>还没有记录。</li>';
  $('tnote').textContent=same?'做完一项点一下。':'打卡只能在对应的那一天，用右上角的日期切换。';
  $('tpl').innerHTML=Object.keys(T).map(q=>`<button class="s" data-p="${q}" aria-pressed="${plan().tpl===q}">${T[q][0]}</button>`).join('');
  // 饮食
@@ -312,7 +313,7 @@ $('est').onclick=async()=>{const q=$('say').value.trim(),at=when(),s=$('slots').
  catch(e){if(!gone(e))toast(why(e))}finally{b.disabled=false;b.textContent='估算并记下'}};
 let ctl;$('stop').onclick=()=>ctl?.abort();
 $('ask').onclick=async()=>{const t=target(),p=S.main.profile||{},o=$('out');ctl=new AbortController();$('ask').disabled=true;$('stop').hidden=false;o.textContent='正在想…';
- const data={日期:key(cur()),是否今天:!off,现在几点:new Date().getHours(),体重记录斤:wl().slice(0,14).map(x=>[key(x.at),x.jin]),资料:{性别:{f:'女',m:'男'}[p.sex]||'未填',年龄:p.age||'未填',身高厘米:p.h||'未填',目标:{cut:'减脂',slow:'慢减脂，保精力',gain:'增肌',keep:'保持'}[p.goal]||'未填',目标体重斤:p.tgt||'未填'},每日参考:t?{千卡:t.k,蛋白质克:t.pr,提醒:t.note}:'资料不全',饮食:ml().map(m=>[m.slot,m.name,m.kcal+'千卡',m.pro+'克蛋白']),训练:tex().map(e=>[e.n,e.s,dayDoc().done?.[e.id]?'完成':'未完成']),其他运动:act().map(a=>[a.name,a.min+'分钟',a.note]),喝水杯数:num(dayDoc().water)};
+ const data={日期:key(cur()),是否今天:!off,现在几点:new Date().getHours(),体重记录斤:wl().slice(0,14).map(x=>[key(x.at),x.jin]),资料:{性别:{f:'女',m:'男'}[p.sex]||'未填',年龄:p.age||'未填',身高厘米:p.h||'未填',目标:{cut:'减脂',slow:'慢减脂，保精力',gain:'增肌',keep:'保持'}[p.goal]||'未填',目标体重斤:p.tgt||'未填'},每日参考:t?{千卡:t.k,蛋白质克:t.pr,提醒:t.note}:'资料不全',饮食:ml().map(m=>[m.slot,m.name,m.kcal+'千卡',m.pro+'克蛋白']),训练:tex().map(e=>[e.n,e.s,dayDoc().done?.[e.id]?'完成':'未完成']),其他运动:act().map(a=>[a.name,mt(a),a.note]),喝水杯数:num(dayDoc().water)};
  try{const r=await smp('你是谨慎、友善的健身和饮食教练。根据数据用中文给出具体可执行的建议，200 字以内，纯文本，不用 Markdown。没填的资料不要猜。不鼓励极端节食或过快减重；体重偏低或未满 18 岁时不要建议减重；涉及伤病建议就医。\n\n数据：'+JSON.stringify(data)+'\n\n问题：'+($('q').value.trim().slice(0,1000)||'请点评这一天，并告诉我接下来做什么。'),{signal:ctl.signal,onText:({text})=>o.textContent=text});o.textContent=r.text}
  catch(e){o.textContent=e?.text||'';if(e?.code!=='cancelled'&&!gone(e))o.textContent+=(e?.text?'\n\n':'')+why(e)}finally{$('ask').disabled=false;$('stop').hidden=true}};
 let today=key(Date.now());setInterval(()=>{const k=key(Date.now());if(k!==today){today=k;draw()}},60000);
