@@ -55,15 +55,21 @@ nav a{flex:1;max-width:130px;text-align:center;padding:16px 0;text-decoration:no
 nav a[aria-current=page]{color:var(--ink);font-weight:700;box-shadow:inset 0 3px var(--ink)}
 #toast{position:fixed;left:50%;transform:translateX(-50%);bottom:84px;background:var(--btn);color:var(--btnt);border-radius:24px;padding:8px 18px;display:flex;align-items:center;gap:8px;z-index:3;width:max-content;max-width:92vw}
 #toast button{background:none;border:0;color:inherit;text-decoration:underline;white-space:nowrap}
-.th{width:76px;height:58px;min-height:0;padding:0;border:0;border-radius:12px;background:#0b0e13;flex:none;overflow:hidden}.th svg{display:block;width:100%;height:100%}
+.th{width:76px;height:58px;min-height:0;padding:0;border:0;border-radius:12px;background:#fff;flex:none;overflow:hidden}.th svg{display:block;width:100%;height:100%}
 .done small{display:inline-block}.n{flex:1;background:none;border:0;color:inherit;text-align:left;padding:4px 0;border-radius:6px}
-#map{background:#0b0e13;border-radius:24px;padding:18px;color:#f1f1ee;display:flex;gap:18px;align-items:center;margin-bottom:18px}
-#map svg{width:46%;max-width:210px;flex:none}#map text{fill:#a9b3c0;font-size:13px;text-anchor:middle}#map p{margin:0 0 8px}#map i{display:inline-block;width:12px;height:12px;border-radius:6px;margin-right:6px}
+#map{background:#fff;border-radius:24px;padding:18px;color:#15171a;display:flex;gap:18px;align-items:center;margin-bottom:18px}
+#map svg{width:56%;max-width:270px;flex:none}#map text{fill:#5d6066;font-size:13px;text-anchor:middle}#map p{margin:0 0 8px}#map i{display:inline-block;width:12px;height:12px;border-radius:6px;margin-right:6px}
 dialog{border:0;padding:0;background:var(--bg);color:var(--ink);border-radius:28px;width:min(520px,calc(100vw - 24px));max-height:88vh;overflow:auto}dialog::backdrop{background:#000a}
-#stage{background:#0b0e13;padding:12px}#stage svg{display:block;width:100%;max-height:44vh}.in{padding:18px 20px 22px}.in h2{margin-bottom:4px}.in h3{font-size:17px;margin:18px 0 4px}
+#stage{background:#fff;padding:12px}#stage svg{display:block;width:100%;max-height:44vh}.in{padding:18px 20px 22px}.in h2{margin-bottom:4px}.in h3{font-size:17px;margin:18px 0 4px}
 #chart{width:100%;height:220px;display:block}
 #chart text{font-size:13px;fill:var(--mut)}
 </style></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="gB" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f4f5f7"/><stop offset="1" stop-color="#b9bfc8"/></linearGradient>
+<linearGradient id="gF" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#b9bfc8"/><stop offset="1" stop-color="#8d949e"/></linearGradient>
+<linearGradient id="gM" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#e9ebee"/><stop offset="1" stop-color="#c2c7cf"/></linearGradient>
+<linearGradient id="gH" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ff7a55"/><stop offset="1" stop-color="#d42a17"/></linearGradient>
+<linearGradient id="gK" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#3a3d44"/><stop offset="1" stop-color="#111215"/></linearGradient></defs></svg>
 <header>
  <div class="top"><h1>健身记录</h1><div class="date"><button id="prev" aria-label="前一天">‹</button><span id="dlab"></span><button id="next" aria-label="后一天">›</button></div></div>
  <div class="glow"></div>
@@ -244,76 +250,101 @@ const MU={delt:['肩膀','肩膀更圆更挺，视觉上腰会显得细一些，
 const st={p:[100,69],t:-90,a:[88,88],f:[100,140]},seat={p:[90,108],t:-90,f:[126,140]};
 const MV=[
 [/收下巴/,'neck','','头水平往后收，像挤出双下巴，不要低头或仰头。停 5 秒。',{...st,p:[100,150],hx:9},{hx:-3},{vb:'62 62 80 56'}],
-[/推举/,'delt','tri','哑铃从耳朵旁往上推，收紧肚子，腰别往后弯，不耸肩。',{fr:1,p:[100,106],a:[40,-88],l:[62,90],tl:46,th:16,sh:30},{a:[-72,-92]},{db:1,seat:[100,112,22]}],
-[/飞鸟|侧平举/,'delt back','','俯身，手肘微弯，像张开翅膀往两边抬，别借力甩。',{fr:1,p:[100,80],a:[84,90],l:[86,90],tl:16,hd:9},{a:[2,8]},{db:1}],
-[/Y ?字/,'back delt','','俯身，拇指朝上，双臂往斜前方抬成 Y 字。',{fr:1,p:[100,80],a:[84,90],l:[86,90],tl:16,hd:9},{a:[-52,-56]},{}],
+[/推举/,'delt','tri','哑铃从耳朵旁往上推，收紧肚子，腰别往后弯，不耸肩。',{fr:1,p:[100,96],a:[40,-88],l:[62,90],tl:46,th:16,sh:30},{a:[-72,-92]},{db:1,seat:[100,103,22]}],
+[/飞鸟|侧平举/,'delt back','','俯身，手肘微弯，像张开翅膀往两边抬，别借力甩。',{fr:1,p:[100,69],a:[84,90],l:[86,90],tl:16,hd:9},{a:[2,8]},{db:1,bk:1}],
+[/Y ?字/,'back delt','','俯身，拇指朝上，双臂往斜前方抬成 Y 字。',{fr:1,p:[100,69],a:[84,90],l:[86,90],tl:16,hd:9},{a:[-52,-56]},{bk:1}],
 [/臂屈伸|三头/,'tri','','上臂贴近耳朵不动，只弯曲和伸直手肘。',{...seat,a:[-88,-215]},{a:[-88,-92]},{db:1,seat:[86,115,22]}],
 [/腿弯举/,'ham','calf','大腿不动，用大腿后侧把小腿往下往后勾，慢慢还原。',{p:[80,88],t:-102,a:[60,20],l:[0,8]},{l:[0,112]},{seat:[86,96,26]}],
-[/腿举|倒蹬/,'quad glute','ham','脚掌全踩踏板，膝盖和脚尖同向，伸直时别锁死。',{p:[68,112],t:-135,a:[60,20],f:[112,88]},{f:[130,78]},{seat:[60,120,24],plate:1}],
+[/腿举|倒蹬/,'quad glute','ham','脚掌全踩踏板，膝盖和脚尖同向，伸直时别锁死。',{p:[68,112],t:-135,a:[60,20],f:[112,88]},{f:[130,78]},{seat:[60,120,24],plate:1,toe:-70}],
 [/弯举/,'bi','','手肘贴在身体两侧，不要前后晃。',{...st,a:[92,80]},{a:[92,-58]},{db:1}],
 [/侧平板/,'abs','delt','身体从头到脚一条线，胯不要往下掉。',{p:[90,116],t:-14,a:[90,0],a2:[-90,-90],l:[167,167]},{p:[90,113]},{}],
 [/平板/,'abs','delt','手肘在肩膀正下方，夹紧臀部，别塌腰也别撅臀，正常呼吸。',{p:[90,117],t:-12,a:[90,0],l:[167,167]},{p:[90,115]},{}],
 [/死虫/,'abs','','下背一直贴地，慢慢伸出一侧手和对侧的腿，再换边。',{p:[110,132],t:180,a:[-90,-90],a2:[-90,-90],l:[-90,0],l2:[-90,0]},{a2:[-165,-165],l:[-12,-12]},{}],
 [/鸟狗/,'abs low','glute','对侧手脚同时伸直，胯保持水平，不要扭。',{p:[80,100],t:-10,a:[90,90],a2:[90,90],l:[90,180],l2:[90,180]},{a:[-10,-10],l2:[185,185]},{}],
 [/单腿臀桥/,'glute','ham abs','脚跟发力抬胯，两边胯一样高，顶端夹紧臀部。',{p:[98,130],t:180,a:[8,8],f:[130,140],l2:[-35,-35]},{p:[94,108],t:153},{}],
-[/臀桥|臀推/,'glute','ham','脚跟发力抬胯，顶端夹紧臀部停 1 秒，别用腰顶。',{p:[98,130],t:180,h:[96,121],f:[130,140]},{p:[94,108],t:153,h:[91,99]},{dbif:1}],
+[/臀桥|臀推/,'glute','ham','脚跟发力抬胯，顶端夹紧臀部停 1 秒，别用腰顶。',{p:[98,130],t:180,h:[96,121],f:[130,140]},{p:[94,108],t:153,h:[91,99]},{dbif:1,da:0}],
 [/硬拉/,'ham glute','low back','膝盖微弯，胯往后推，背保持平直，哑铃贴着腿走。',{...st},{p:[86,72],t:-15,a:[92,92]},{db:1}],
 [/弓步|箭步/,'quad glute','ham','往后退一步，垂直往下蹲，前脚跟踩实再站起来。',{p:[105,69],t:-90,a:[88,88],f:[105,140],f2:[105,140]},{p:[88,102],t:-84,f2:[42,138]},{dbif:1}],
-[/深蹲/,'quad glute','abs','胯往后往下坐，膝盖和脚尖同向，脚跟别离地。',{...st,a:[62,-50]},{p:[78,104],t:-58,a:[75,-40]},{dbif:1}],
-[/上斜俯卧撑/,'chest','tri delt','手撑稳固的凳子，身体一条线，胸口靠近凳子再推起。',{p:[94,89],t:-45,h:[136,105],f:[43,140]},{p:[103,101],t:-33},{seat:[142,109,18]}],
+[/深蹲/,'quad glute','abs','胯往后往下坐，膝盖和脚尖同向，脚跟别离地。',{...st,a:[62,-50]},{p:[78,104],t:-58,a:[75,-40]},{dbif:1,da:90}],
+[/上斜俯卧撑/,'chest','tri delt','手撑稳固的凳子，身体一条线，胸口靠近凳子再推起。',{p:[94,89],t:-45,h:[136,105],f:[43,140]},{p:[103,101],t:-33},{toe:60,seat:[142,109,18]}],
 [/跪姿俯卧撑/,'chest','tri delt','从膝盖到头一条线，胸口靠近地面再推起。',{p:[88,112],t:-20,h:[134,140],l:[142,190]},{p:[86,124],t:-6,l:[158,190]},{}],
-[/俯卧撑/,'chest','tri delt abs','身体一条线，手肘斜向后 45 度左右，别塌腰。',{p:[88,112],t:-20,h:[134,140],f:[20,138]},{p:[91,122],t:-5},{}],
+[/俯卧撑/,'chest','tri delt abs','身体一条线，手肘斜向后 45 度左右，别塌腰。',{p:[88,112],t:-20,h:[134,140],f:[20,138]},{p:[91,122],t:-5},{toe:75}],
 [/上斜.*推/,'chest delt','tri','凳子调到 30 度左右，哑铃从胸口上方推起，肩膀往下沉。',{p:[108,108],t:-142,h:[86,60],f:[138,140],eb:1},{h:[72,30]},{db:1,seat:[110,116,14],lean:1}],
 [/坐姿推胸/,'chest','tri delt','背贴紧靠背，往前推，手肘别锁死。',{...seat,h:[104,72]},{h:[136,68]},{seat:[86,115,22]}],
 [/地板卧推/,'chest','tri','上臂碰到地面就停，再往上推。',{p:[115,130],t:180,h:[76,104],f:[150,140],eb:1},{h:[67,83]},{db:1}],
 [/卧推|推胸/,'chest','tri delt','肩胛往后收贴住凳子，哑铃从胸口两侧往上推。',{p:[115,98],t:180,h:[76,82],f:[142,140],eb:1},{h:[68,51]},{db:1,seat:[90,107,48]}],
-[/坐姿划船/,'back','bi','挺胸，手肘往后拉，别靠身体后仰借力。',{p:[70,112],t:-88,h:[118,80],f:[140,118]},{t:-94,h:[84,84]},{seat:[66,120,20],cable:[186,84]}],
-[/单臂.*划船/,'back','bi delt','手肘往胯的方向拉，背放平，不耸肩，顶端停 1 秒。',{p:[80,73],t:-12,a:[90,90],a2:[72,100],f:[88,140]},{a:[192,92]},{db:1,seat:[142,113,26]}],
-[/划船/,'back','bi low','俯身背放平，手肘往胯的方向拉。',{p:[82,73],t:-20,a:[90,90],f:[94,140]},{a:[190,92]},{db:1}],
-[/下拉|引体/,'back','bi','先沉肩，再把手肘往下拉，横杆到锁骨附近。',{fr:1,p:[100,110],a:[-62,-78],l:[62,90],tl:46,th:16,sh:28},{a:[52,-80]},{bar:1,seat:[100,116,22]}],
+[/坐姿划船/,'back','bi','挺胸，手肘往后拉，别靠身体后仰借力。',{p:[70,112],t:-88,h:[118,80],f:[140,118]},{t:-94,h:[84,84]},{seat:[66,120,20],cable:[186,84],toe:-65}],
+[/单(臂|手).*划船/,'back','bi delt','手肘往胯的方向拉，背放平，不耸肩，顶端停 1 秒。',{p:[80,73],t:-12,a:[90,90],a2:[72,100],f:[88,140]},{a:[192,92]},{db:1,one:1,seat:[142,113,26]}],
+[/划船/,'back','bi low','双脚与肩同宽，俯身约 45 度，背挺直。呼气，把哑铃拉向肚子两侧，手肘贴着身体往后；吸气慢慢放下。身体别上下晃。',{p:[82,73],t:-40,a:[88,86],f:[94,140]},{a:[172,72]},{db:1}],
+[/下拉|引体/,'back','bi','先沉肩，再把手肘往下拉，横杆到锁骨附近。',{fr:1,p:[100,97],a:[-62,-78],l:[62,90],tl:46,th:16,sh:28},{a:[52,-80]},{bar:1,bk:1,seat:[100,104,22]}],
 [/卷腹/,'abs','','用肚子把上身卷下去，胯不动。',{p:[92,104],t:-86,a:[-35,-125],l:[90,180]},{t:-22,a:[25,-60]},{}],
 [/农夫/,'abs back','calf','拿重一点，挺胸小步走，身体不要歪。',{p:[100,68],t:-90,a:[90,90],l:[68,95],l2:[108,122]},{l:[108,122],l2:[68,95]},{db:1}],
 [/游泳/,'heart back','delt','慢慢游，能维持均匀呼吸的强度。',{p:[88,88],t:-4,a:[-5,-5],a2:[-185,-185],l:[172,178],l2:[188,194]},{a:[-185,-185],a2:[-365,-365],l:[188,194],l2:[172,178]},{water:1}],
-[/拉伸|瑜伽/,'flex','','慢慢往前伸，有拉扯感就停住，不要弹震，正常呼吸。',{p:[72,131],t:-90,h:[108,108],f:[144,134]},{t:-38,h:[140,124]},{}],
+[/拉伸|瑜伽/,'flex','','慢慢往前伸，有拉扯感就停住，不要弹震，正常呼吸。',{p:[72,131],t:-90,h:[108,108],f:[144,134]},{t:-38,h:[140,124]},{toe:-80}],
 [/热身|走|跑|爬|椭圆|单车/,'heart','glute calf quad','保持还能说话的强度，身体别趴在扶手上。',{p:[100,68],t:-86,a:[60,20],a2:[125,80],l:[64,92],l2:[108,124]},{a:[125,80],a2:[60,20],l:[108,124],l2:[64,92]},{slope:1}]
 ].map(([re,m,x,cue,A,b,o])=>({re,m:m.split(' '),x:x?x.split(' '):[],cue,A,B:{...A,...b},o}));
 const mv=n=>MV.find(m=>m.re.test(n));
 const names=k=>k.map(i=>MU[i][0]).join('、');
+const R=Math.PI/180,on=(a,d,l)=>[a[0]+Math.cos(d*R)*l,a[1]+Math.sin(d*R)*l],f1=v=>v.toFixed(1);
+/* 沿 a→b 按 [位置, 前侧宽, 后侧宽] 生成平滑轮廓 */
+const curve=q=>{const n=q.length;let s='M'+f1(q[0][0])+' '+f1(q[0][1]);for(let i=0;i<n;i++){const a=q[(i+n-1)%n],b=q[i],c=q[(i+1)%n],e=q[(i+2)%n];s+='C'+[b[0]+(c[0]-a[0])/6,b[1]+(c[1]-a[1])/6,c[0]-(e[0]-b[0])/6,c[1]-(e[1]-b[1])/6,c[0],c[1]].map(f1).join(' ')}return s+'Z'};
+const shape=(a,b,g,pr)=>{const dx=b[0]-a[0],dy=b[1]-a[1],n=Math.hypot(dx,dy)||1,nx=dy/n*g,ny=-dx/n*g,at=(t,o)=>[a[0]+dx*t+nx*o,a[1]+dy*t+ny*o];return curve([...pr.map(p=>at(p[0],p[1])),...pr.slice().reverse().map(p=>at(p[0],-(p[2]??p[1])))])};
+const lens=(t0,t1,m,h)=>[0,.12,.35,.65,.88,1].map(s=>{const k=Math.sin(Math.PI*Math.min(.96,Math.max(.04,s)))**.7*h;return[t0+(t1-t0)*s,m+k,k-m]});
+const W={th:[[-.1,6,7],[.18,8,8],[.5,7.2,6.6],[.8,5.2,5],[1.03,4.8,4.3]],sh:[[-.04,4.6,4.2],[.15,4,5.6],[.35,3.5,6.2],[.65,2.8,3.7],[.95,2.3,2.4],[1.04,2.5,2.8]],ua:[[-.12,3.6,3.6],[.15,4.6,4.6],[.5,4,4.1],[.85,3,3],[1.04,2.8,2.9]],fa:[[-.04,2.9,3],[.25,3.5,3.4],[.6,2.6,2.5],[1,1.8,1.8]],
+ to:[[-.12,5,7],[.04,7.2,10],[.2,6.8,7.6],[.42,5.4,4.8],[.62,7.2,6.4],[.77,8.8,7.6],[.92,6.4,7],[1.05,3.4,4.4]],fr:[[-.16,12],[0,13.6],[.15,12.4],[.42,8.6],[.68,10.6],[.86,13],[1.01,11.5],[1.1,4]]};
+function painter(hue){
+ const pth=(d,c,st='#7d848e',w=.7)=>`<path d="${d}" fill="${c}" stroke="${st}" stroke-width="${w}"/>`;
+ const o={skin:(a,b,g,k,far)=>pth(shape(a,b,g,W[k]),far?'url(#gF)':'url(#gB)',far?'#6f7680':'#8b929c'),
+ mus:(a,b,g,t0,t1,m,h,k,hid)=>{const c=hue(k);if(hid&&!c)return'';const st=c===1?'#a81f10':c===2?'#cf7459':'#9aa1ab';return pth(shape(a,b,g,lens(t0,t1,m,h)),c===1?'url(#gH)':c===2?'#f6ab94':c===3?'#e3b5a9':'url(#gM)',st,.5)+[-.45,0,.45].map(q=>`<path d="${shape(a,b,g,lens(t0+(t1-t0)*.1,t1-(t1-t0)*.1,m+q*h,h*.03))}" fill="none" stroke="${st}" stroke-width=".45" opacity=".75"/>`).join('')},
+ cloth:d=>pth(d,'url(#gK)','#0c0d10',.6),
+ hand:(h,far)=>`<circle cx="${f1(h[0])}" cy="${f1(h[1])}" r="2.9" fill="${far?'#a4abb5':'#d9dce1'}" stroke="#7d848e" stroke-width=".6"/>`,
+ foot:(t,d,far)=>`<path transform="translate(${f1(t[0])} ${f1(t[1])}) rotate(${f1(d)})" d="M-3 -3C-5 0 -5 5 -3 5.5L11 5.6C13.5 5.4 13 3.2 10.5 2.6C7 1.8 5 0 3 -3Z" fill="${far?'#a4abb5':'#d5d9de'}" stroke="#7d848e" stroke-width=".7"/>`,
+ db:(h,d)=>`<g transform="translate(${f1(h[0])} ${f1(h[1])}) rotate(${f1(d)})"><rect x="-7" y="-1.4" width="14" height="2.8" fill="#8b929c"/>${[-11,6].map(x=>`<rect x="${x}" y="-5.6" width="5" height="11.2" rx="1.8" fill="#1b1d21"/><rect x="${x+1}" y="-4.4" width="1.1" height="8.8" rx=".5" fill="#5a606a"/>`).join('')}</g>`,
+ head:(c,rot)=>{const q=Math.cos(rot*R),z=Math.sin(rot*R),w=(x,y)=>[c[0]+x*q-y*z,c[1]+x*z+y*q],b=w(-9,-5),out=[b[0]-c[0],b[1]-c[1]],pts=out[1]<-6?[b,w(-14.5,-7),w(-18,-1),w(-18.5,9),w(-13,3)]:[b,[b[0]+out[0]*.55,b[1]+out[1]*.55],[b[0]+out[0]*.75,b[1]+out[1]*.4+9],[b[0]+out[0]*.45,b[1]+out[1]*.3+17],[b[0]+out[0]*.35,b[1]+8]];
+  return(out[1]>3?`<circle cx="${f1(b[0]+out[0]*.2)}" cy="${f1(b[1]+out[1]*.2)}" r="3.6" fill="#17181b"/>`:`<path d="${curve(pts)}" fill="url(#gK)"/>`)+`<g transform="translate(${f1(c[0])} ${f1(c[1])}) rotate(${f1(rot)})"><path d="M-3 -8C4 -10 7.6 -7 7.7 -2.6L9.6 1.6L8 2.7L8.2 5L7.2 7.6C5.6 9.8 3 9.4 .4 7.6L-4 6Z" fill="url(#gB)" stroke="#8b929c" stroke-width=".7"/><path d="M4.6 -.9L7 -1.1" stroke="#2a2c31" stroke-width="1"/><path d="M7.6 -3.6C7 -10.6 -.6 -12 -4.8 -9.8C-10.6 -7 -10 1 -6.8 4.4C-4.4 5.6 -2.8 3.6 -1.8 .4C.4 -3.4 4.6 -4.4 7.6 -3.6Z" fill="url(#gK)"/><path d="M-1.6 .4a1.7 2.3 0 1 0 .1 0" fill="#c9cdd3" stroke="#8b929c" stroke-width=".5"/></g><circle cx="${f1(b[0])}" cy="${f1(b[1])}" r="2" fill="#d5281f"/>`}};
+ return o}
+/* 正面或背面的人 */
+function front(P,hue,o,bk,floor){const T=painter(hue),c=P.p,tl=P.tl,N=[c[0],c[1]-tl],sy=N[1]+2,hs=[];let legs='',arms='';
+ for(const z of[1,-1]){const an=(a,d,l)=>[a[0]+Math.cos(d*R)*l*z,a[1]+Math.sin(d*R)*l],S=[c[0]+13.5*z,sy],e=an(S,P.a[0],25),h=an(e,P.a[1],23),q=[c[0]+6.8*z,c[1]+1],k=an(q,P.l[0],P.th||36),t=an(k,P.l[1],P.sh||36);hs.push(h);
+  legs+=`<ellipse cx="${f1(t[0]+z)}" cy="${f1(t[1]+3)}" rx="4.4" ry="3.4" fill="#d5d9de" stroke="#7d848e" stroke-width=".7"/>`+T.skin(k,t,z,'sh')+(bk?T.mus(k,t,z,.04,.6,2,2,'calf')+T.mus(k,t,z,.04,.6,-2,2,'calf'):'')+T.skin(q,k,z,'th')+(bk?T.mus(q,k,z,.2,.94,2.7,2.3,'ham')+T.mus(q,k,z,.2,.94,-2.3,2.3,'ham'):T.mus(q,k,z,.12,.86,2.9,2.5,'quad')+T.mus(q,k,z,.18,.94,-2.1,2.5,'quad'))+T.cloth(shape(q,k,z,[[-.12,6.4,6.4],[.12,8,7.4],[.3,8,7.2]]))+(bk?T.mus([q[0],c[1]-6],[q[0],c[1]+9],z,0,1,0,6,'glute',1):'');
+  arms+=T.skin(e,h,z,'fa')+T.skin(S,e,z,'ua')+T.mus(S,e,z,.28,.9,0,2.6,bk||(P.th&&hue('tri'))?'tri':'bi')+T.mus(S,e,z,-.16,.42,0,4.3,'delt')+T.hand(h)}
+ let g=legs+T.skin(c,N,1,'fr')+T.cloth(shape(c,N,1,[[-.2,11],[0,13.8],[.13,12.8]]));
+ if(!bk)g+=T.cloth(shape(c,N,1,[[.58,9.6],[.72,11.4],[.86,11.4],[.9,9]]));
+ for(const z of[1,-1]){const v=(x,t)=>[c[0]+x*z,c[1]-tl*t];g+=bk?T.mus(v(5,.36),v(7.4,.9),z,0,1,0,4.6,'back')+T.mus(v(2.6,.1),v(2.6,.42),z,0,1,0,2,'low')+(tl>30?T.mus(v(2.5,.7),v(4,1.08),z,0,1,0,2.4,'back'):''):T.mus(v(1.5,.8),v(12,.88),z,0,1,0,4.4,'chest',1)+T.mus(v(2.8,.14),v(2.8,.56),z,0,1,0,2.3,'abs')}
+ if(bk&&tl>30)g+=T.cloth(shape(c,N,1,[[.62,10],[.68,10.6],[.72,10.9]]));
+ const y=N[1]-(P.hd??16),X=c[0];
+ g+=(hue('neck')?T.mus([X,N[1]+1],[X,y],1,0,1,0,3.4,'neck'):T.skin([X,N[1]+3],[X,y],1,'fa'))+(bk?`<ellipse cx="${X}" cy="${y}" rx="8.2" ry="9.8" fill="url(#gK)"/><path d="M${X-2.5} ${y-2}C${X-5} ${y+6} ${X-3} ${y+13} ${X} ${y+17}C${X+4} ${y+12} ${X+4.5} ${y+5} ${X+2.5} ${y-2}Z" fill="#2b2d33"/><circle cx="${X}" cy="${y-2}" r="2.2" fill="#d5281f"/>`:`<circle cx="${X}" cy="${y-10}" r="3.4" fill="#17181b"/><ellipse cx="${X}" cy="${y}" rx="7.4" ry="9.4" fill="url(#gB)" stroke="#8b929c" stroke-width=".7"/><path d="M${X-8} ${y+2}C${X-9} ${y-14} ${X+9} ${y-14} ${X+8} ${y+2}C${X+7} ${y-4} ${X+3} ${y-7} ${X} ${y-7.5}C${X-3} ${y-7} ${X-7} ${y-4} ${X-8} ${y+2}Z" fill="url(#gK)"/><path d="M${X-4.4} ${y}h2.6M${X+1.8} ${y}h2.6M${X-1.6} ${y+5}h3.2" stroke="#4a4e55" stroke-width=".9"/>`);
+ g+=arms;if(o.bar)g+=`<path d="M${f1(hs[1][0]-12)} ${f1(hs[1][1])}H${f1(hs[0][0]+12)}M100 ${f1(hs[0][1])}V-26" stroke="#4a4e55" stroke-width="2.6"/>`;
+ if(floor)g+=hs.map((h,i)=>T.db(h,0)+T.hand(h)).join('');return g}
 function fig(m,s,name){
  const mix=(a,b)=>Array.isArray(a)?a.map((v,i)=>v+(b[i]-v)*s):a+(b-a)*s,P={};for(const k in m.A)P[k]=mix(m.A[k],m.B[k]);
- const o=m.o,R=Math.PI/180,on=(a,d,l)=>[a[0]+Math.cos(d*R)*l,a[1]+Math.sin(d*R)*l],f=v=>v.toFixed(1);
- const L=(a,b,w,c)=>`<line x1="${f(a[0])}" y1="${f(a[1])}" x2="${f(b[0])}" y2="${f(b[1])}" stroke="${c}" stroke-width="${w}"/>`,C=(a,r,c)=>`<circle cx="${f(a[0])}" cy="${f(a[1])}" r="${r}" fill="${c}"/>`;
- const B='#c4cedb',F='#6d7a8b',H='#ff6b4a',X='#ffb59f',G='#3a4453',hue=k=>m.m.includes(k)?H:m.x.includes(k)?X:null;
- const ik=(a,b,l1,l2,g)=>{const dx=b[0]-a[0],dy=b[1]-a[1],d=Math.min(Math.hypot(dx,dy)||1,l1+l2-.1),t=Math.atan2(dy,dx),q=Math.acos(Math.max(-1,Math.min(1,(l1*l1+d*d-l2*l2)/(2*l1*d))))*g,n=[a[0]+Math.cos(t+q)*l1,a[1]+Math.sin(t+q)*l1];return[n,[a[0]+Math.cos(t)*d,a[1]+Math.sin(t)*d]]};
- const strip=(a,b,g,w,c)=>{if(!c)return'';const dx=b[0]-a[0],dy=b[1]-a[1],n=Math.hypot(dx,dy)||1,ox=dy/n*g,oy=-dx/n*g,q=(r)=>[a[0]+dx*r+ox,a[1]+dy*r+oy];return L(q(.2),q(.8),w,c)};
- const db=(h,fr)=>fr?L([h[0]-9,h[1]],[h[0]+9,h[1]],4,'#8d98a8')+L([h[0]-9,h[1]-3],[h[0]-9,h[1]+3],7,'#8d98a8')+L([h[0]+9,h[1]-3],[h[0]+9,h[1]+3],7,'#8d98a8'):C(h,8,'#8d98a8')+C(h,3,'#0b0e13');
- let g=o.water?`<rect x="0" y="92" width="200" height="60" fill="#12507a" opacity=".6"/>`:`<line x1="6" x2="194" y1="146" y2="${o.slope&&/坡/.test(name)?130:146}" stroke="${G}" stroke-width="3"/>`;
- if(o.seat){const[x,y,w]=o.seat;g+=L([x-w,y],[x+w,y],6,G)+L([x,y],[x,146],5,G)}
+ const o=m.o,hue=k=>m.m.includes(k)?1:m.x.includes(k)?2:0,T=painter(hue),G='#c3c8cf',L=(a,b,w,c)=>`<path d="M${f1(a[0])} ${f1(a[1])}L${f1(b[0])} ${f1(b[1])}" stroke="${c}" stroke-width="${w}"/>`;
+ const ik=(a,b,l1,l2,g)=>{const dx=b[0]-a[0],dy=b[1]-a[1],d=Math.min(Math.hypot(dx,dy)||1,l1+l2-.1),t=Math.atan2(dy,dx),q=Math.acos(Math.max(-1,Math.min(1,(l1*l1+d*d-l2*l2)/(2*l1*d))))*g;return[[a[0]+Math.cos(t+q)*l1,a[1]+Math.sin(t+q)*l1],[a[0]+Math.cos(t)*d,a[1]+Math.sin(t)*d]]};
+ let g=o.water?'<rect x="0" y="92" width="200" height="60" fill="#a9d6ea"/>':L([6,147],[194,o.slope&&/坡/.test(name)?131:147],2,G);
+ if(o.seat){const[x,y,w]=o.seat;g+=L([x,y],[x,146],5,'#9aa1ab')+L([x-w,y+1],[x+w,y+1],6,'#33363d')}
  const hold=o.db||(o.dbif&&/哑铃|高脚杯/.test(name));
- if(P.fr){const tl=P.tl,c=P.p,sy=c[1]-tl,arms=[],hs=[];let legs='';
-  for(const z of[1,-1]){const S=[c[0]+15*z,sy],an=(a,d,l)=>[a[0]+Math.cos(d*R)*l*z,a[1]+Math.sin(d*R)*l],e=an(S,P.a[0],25),h=an(e,P.a[1],23),q=[c[0]+7*z,c[1]],k=an(q,P.l[0],P.th||31),t=an(k,P.l[1],P.sh||32);hs.push(h);
-   legs+=L(q,k,12,B)+L(k,t,9,B);arms.push(L(S,e,9,B)+L(e,h,8,B)+(hue('tri')?L(on(S,Math.atan2(e[1]-S[1],e[0]-S[0])/R,8),e,4,hue('tri')):'')+(hue('bi')?L(on(S,Math.atan2(e[1]-S[1],e[0]-S[0])/R,8),e,4,hue('bi')):'')+(hue('delt')?C(S,6.5,hue('delt')):''))}
-  g+=legs+`<path d="M${c[0]-17} ${sy}H${c[0]+17}L${c[0]+9} ${c[1]}H${c[0]-9}Z" fill="${B}" stroke="${B}" stroke-width="8"/>`;
-  if(hue('back'))g+=`<path d="M${c[0]-13} ${sy+3}H${c[0]+13}L${c[0]+5} ${sy+tl*.7}H${c[0]-5}Z" fill="${hue('back')}"/>`;
-  g+=C([c[0],sy-(P.hd??17)],10,B)+arms.join('');if(o.bar)g+=L([hs[1][0]-10,hs[1][1]],[hs[0][0]+10,hs[0][1]],4,'#8d98a8')+L([100,hs[0][1]],[100,-26],2,'#8d98a8');if(hold)g+=hs.map(h=>db(h,1)).join('');return g}
- const p=P.p,S=on(p,P.t,48),N=on(S,P.t,17),leg=(l,ft)=>l?(k=>[k,on(k,l[1],36)])(on(p,l[0],36)):ik(p,ft,36,36,-1),arm=(a,h)=>a?(e=>[e,on(e,a[1],23)])(on(S,a[0],25)):ik(S,h,25,23,P.eb?-1:1);
- if(o.lean)g+=L([p[0]+4,p[1]+9],[S[0]-14,S[1]+2],6,G);
- const head=[N[0]+(P.hx||0),N[1]];
- if(P.l2||P.f2){const[k,t]=leg(P.l2,P.f2);g+=L(p,k,12,F)+L(k,t,9,F)}
- if(P.a2){const[e,h]=arm(P.a2);g+=L(S,e,9,F)+L(e,h,8,F)}
- const[k,t]=leg(P.l,P.f),[e,h]=arm(P.a,P.h);
- if(o.cable)g+=L(h,o.cable,2,'#8d98a8');if(o.plate)g+=L([t[0]+1,t[1]-20],[t[0]+13,t[1]+16],6,'#8d98a8');
- g+=L(p,S,18,B)+L(S,head,9,B)+C(head,10,B)+L(p,k,13,B)+L(k,t,10,B);
- const u=on(p,P.t,24);
- g+=strip(p,k,3.5,5,hue('quad'))+strip(p,k,-3.5,5,hue('ham'))+strip(k,t,-2.5,4,hue('calf'))+strip(p,u,-5,6,hue('abs'))+strip(u,S,-5,7,hue('chest'))+strip(u,S,5,7,hue('back'))+strip(p,u,6,5,hue('low'))+(hue('neck')?L(S,head,6,hue('neck')):'')+(hue('heart')?C(on(p,P.t,36),6,H):'');
- if(hue('glute'))g+=C([p[0]+Math.sin(P.t*R)*5,p[1]-Math.cos(P.t*R)*5],8,hue('glute'));
- g+=L(S,e,9,B)+L(e,h,8,B)+strip(S,e,-2.5,4.5,hue('tri'))+strip(S,e,2.5,4.5,hue('bi'))+(hue('delt')?C(S,6,hue('delt')):'');
- if(hold)g+=db(h);return g}
+ if(P.fr)return g+front(P,hue,o,o.bk,hold);
+ const p=P.p,S=on(p,P.t,48),H=on(S,P.t,17);H[0]+=P.hx||0;
+ const leg=(q,l,ft)=>l?(k=>[k,on(k,l[1],36),l[1]])(on(q,l[0],36)):ik(q,ft,36,36,-1),arm=(q,a,h)=>a?(e=>[e,on(e,a[1],23)])(on(q,a[0],25)):ik(q,h,25,23,P.eb?-1:1);
+ const toe=(l,v)=>l?(l[1]>=170?l[1]-12:l[1]-90):v??o.toe??0,ang=(a,b)=>Math.atan2(b[1]-a[1],b[0]-a[0])/R;
+ if(o.lean)g+=L([p[0]+4,p[1]+9],[S[0]-14,S[1]+2],6,'#33363d');
+ /* 远侧手脚 */
+ const fp=[p[0]+3,p[1]-1],fS=[S[0]+3,S[1]-1],sf=v=>v&&[v[0]+5,v[1]-1.5];
+ {const l=P.l2||(P.f2?null:P.l),[k,t]=leg(fp,l,P.f2||sf(P.f));g+=T.foot(t,toe(l,P.f2?(t[0]<p[0]-20?62:0):null),1)+T.skin(k,t,1,'sh',1)+T.skin(fp,k,1,'th',1);
+  const a=P.a2||P.a,[e,h]=arm(fS,a,P.a2?null:sf(P.h));g+=T.skin(e,h,1,'fa',1)+T.skin(fS,e,1,'ua',1);if(hold&&!P.a2&&!o.one&&o.da==null)g+=T.db(h,ang(e,h)+90);g+=T.hand(h,1)}
+ const[k,t]=leg(p,P.l,P.f),[e,h]=arm(S,P.a,P.h);
+ if(o.cable)g+=L(h,o.cable,1.6,'#4a4e55');if(o.plate)g+=L([t[0]+4,t[1]-20],[t[0]+15,t[1]+16],5,'#33363d');
+ g+=T.skin(S,on(H,P.t,-4),-1,'fa')+(hue('neck')?T.mus(on(S,P.t,-2),H,-1,0,1,0,3.4,'neck'):'')+T.head(H,P.t+90)+T.skin(p,S,-1,'to');
+ g+=T.mus(p,S,-1,.12,.58,3.4,2.1,'abs')+T.mus(p,S,-1,.1,.4,-3.8,1.9,'low')+T.mus(p,S,-1,.34,.9,-2.6,4,'back')+T.mus(p,S,-1,.78,1.12,-3.4,2.2,'back');
+ g+=T.cloth(shape(p,S,-1,[[.58,6.8,-1.4],[.68,8.1,-.6],[.78,8.9,-.4],[.88,7.2,-1.6],[.93,5.6,-3]]))+T.mus(p,S,-1,.6,.94,5,3,'chest',1)+(hue('heart')?T.mus(p,S,-1,.64,.84,3.4,3.6,'heart',1):'');
+ g+=T.foot(t,toe(P.l,P.ft))+T.skin(k,t,1,'sh')+T.mus(k,t,1,.03,.62,-2.4,2.6,'calf')+T.skin(p,k,1,'th')+T.mus(p,k,1,.12,.94,3,3,'quad')+T.mus(p,k,1,.16,.94,-3.1,2.6,'ham');
+ const gl=[p[0]+Math.sin(P.t*R)*4.4,p[1]-Math.cos(P.t*R)*4.4];
+ g+=T.cloth(shape(p,S,-1,[[-.14,5.4,7.6],[.02,7.6,10.4],[.16,7.4,9]]))+T.cloth(shape(p,k,1,[[-.14,6.4,7.6],[.1,8,8.8],[.3,8.2,8.2]]))+T.mus(on(gl,P.t,-8),on(gl,P.t,8),-1,0,1,-.4,5.6,'glute',1);
+ g+=T.skin(e,h,1,'fa')+T.skin(S,e,1,'ua')+T.mus(S,e,1,.26,.92,-2,1.8,'tri')+T.mus(S,e,1,.28,.92,2,1.8,'bi')+T.mus(S,e,1,-.18,.44,0,4.3,'delt')+T.mus(e,h,1,.02,.7,.6,2,'arm');
+ if(hold)g+=T.db(h,o.da??ang(e,h)+90);return g+T.hand(h)}
 const svg=(m,s,n)=>`<svg viewBox="${m.o.vb||'0 -26 200 178'}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${fig(m,s,n)}</svg>`;
-/* 人体图：深色为已完成，浅色为计划中 */
-function body(done,todo){const c=k=>done.has(k)?'#ff6b4a':todo.has(k)?'#8a4a3e':'#56616f',E=(x,y,rx,ry,k)=>[-1,1].map(z=>`<ellipse cx="${x*z}" cy="${y}" rx="${rx}" ry="${ry}" fill="${c(k)}"/>`).join('');
- const base='<g stroke="#2b333f" stroke-linecap="round" fill="none"><path d="M-22 46L-34 84L-38 120M22 46L34 84L38 120" stroke-width="15"/><path d="M-11 118L-13 166L-13 214M11 118L13 166L13 214" stroke-width="22"/></g><path d="M-25 38H25L18 82L22 118H-22L-18 82Z" fill="#2b333f" stroke="#2b333f" stroke-width="8" stroke-linejoin="round"/><circle cy="13" r="13" fill="#2b333f"/>';
- return`<svg viewBox="0 0 220 252" role="img" aria-label="练到的部位"><g transform="translate(56 6)">${base}${E(26,43,7,7,'delt')}${E(10,53,9,7,'chest')}${E(29,66,4.5,11,'bi')}${E(5,86,4.5,20,'abs')}${E(13,145,7.5,22,'quad')}<rect x="-4" y="26" width="8" height="8" rx="3" fill="${c('neck')}"/></g><g transform="translate(164 6)">${base}${E(26,43,7,7,'delt')}${E(10,60,9,19,'back')}${E(29,66,4.5,11,'tri')}${E(5,95,4,11,'low')}${E(10,116,10,10,'glute')}${E(13,150,7,18,'ham')}${E(13,194,6,16,'calf')}</g><text x="56" y="250">正面</text><text x="164" y="250">背面</text></svg>`}
+/* 人体图：红色为已练到，淡红为计划中 */
+function body(done,todo){const hue=k=>done.has(k)?1:todo.has(k)?3:0,P={p:[0,96],tl:46,a:[72,80],l:[86,91]};return`<svg viewBox="0 0 176 190" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="练到的部位"><g transform="translate(44 0)">${front(P,hue,{},0)}</g><g transform="translate(132 0)">${front(P,hue,{},1)}</g><text x="44" y="187">正面</text><text x="132" y="187">背面</text></svg>`}
 let rid=0;const still=matchMedia('(prefers-reduced-motion:reduce)');
 function show(n,s){const m=mv(n),d=$('mvd');if(!m)return toast('这个动作还没有动画');
  $('mvn').textContent=n;$('mvs').textContent=s||'';$('mvc').textContent=m.cue;
@@ -352,7 +383,7 @@ function draw(){
  $('exs').innerHTML=ex.map(e=>{const on=same&&dd.done?.[e.id];return`<li><input type="checkbox" data-t="${esc(e.id)}" aria-label="完成 ${esc(e.n)}" ${on?'checked':''} ${same?'':'disabled'}>${pic(e.n,e.s)}<button class="n ${on?'done':''}" data-n="${esc(e.n)}" data-s="${esc(e.s)}">${esc(e.n)}<small>${inf(e.n,e.s)}</small></button><button class="x" data-r="${esc(e.id)}" aria-label="删除 ${esc(e.n)}">×</button></li>`}).join('')||'<li>这天没有安排，好好恢复。</li>';
  const dn1=new Set(),td=new Set(),add=(q,n,all)=>{const m=mv(n);if(m)for(const k of all?[...m.m,...m.x]:m.m)q.add(k)};
  ex.forEach(e=>add(same&&dd.done?.[e.id]?dn1:td,e.n));if(same)act().forEach(a=>add(dn1,a.name));dn1.forEach(k=>td.delete(k));
- $('map').innerHTML=body(dn1,td)+`<div><p><i style="background:#ff6b4a"></i>${same?dn()+'已练到':'已练到'}<br><b>${names([...dn1])||'还没有'}</b></p><p><i style="background:#8a4a3e"></i>计划要练<br><b>${names([...td])||'没有了'}</b></p></div>`;
+ $('map').innerHTML=body(dn1,td)+`<div><p><i style="background:#e8402a"></i>${same?dn()+'已练到':'已练到'}<br><b>${names([...dn1])||'还没有'}</b></p><p><i style="background:#e3b5a9"></i>计划要练<br><b>${names([...td])||'没有了'}</b></p></div>`;
  $('swapl').hidden=!same;$('swapn').textContent=dn()+'改练';
  const so='<option value="">按计划来</option>'+[1,2,3,4,5,6,0].filter(i=>i!==c.getDay()&&plan().days[i].x.length).map(i=>`<option value="${i}">周${WD[i]}的内容：${esc(plan().days[i].x.filter(e=>e.n!=='热身').slice(0,3).map(e=>e.n).join('、'))}</option>`).join('');
  if(so!==swo)$('swap').innerHTML=swo=so;$('swap').value=twd()===c.getDay()?'':twd();
