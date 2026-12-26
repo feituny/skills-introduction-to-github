@@ -112,7 +112,7 @@ nav a[aria-current=page]{color:var(--ink);font-weight:700;box-shadow:inset 0 3px
  <form id="fme"><label>性别<select id="sex"><option value="">请选择</option><option value="f">女</option><option value="m">男</option></select></label>
  <label>年龄<input id="age" type="number" inputmode="numeric" min="10" max="100"></label>
  <label>身高（厘米）<input id="hgt" type="number" inputmode="decimal" step="any" min="100" max="230"></label>
- <label>目标<select id="goal"><option value="keep">保持体重</option><option value="cut">减脂</option><option value="gain">增肌</option></select></label>
+ <label>目标<select id="goal"><option value="keep">保持体重</option><option value="slow">慢减脂，保精力</option><option value="cut">减脂</option><option value="gain">增肌</option></select></label>
  <label>目标体重（斤，可不填）<input id="tgt" type="number" inputmode="decimal" step="0.1" min="60" max="600"></label>
  <label>平时活动量<select id="act"><option value="1.2">久坐，几乎不运动</option><option value="1.375">每周动 1–3 次</option><option value="1.55">每周动 3–5 次</option><option value="1.725">每周动 6–7 次</option></select></label>
  <button>保存</button></form>
@@ -208,7 +208,7 @@ function target(){const p=S.main.profile||{},w=wl()[0];if(!w||!p.sex||!p.age||!p
  const kg=w.jin/2,bmi=kg/(p.h/100)**2,bmr=10*kg+6.25*p.h-5*p.age+(p.sex==='m'?5:-161),tdee=bmr*num(p.act||1.2);
  let k=tdee,note='';const minor=p.age<18;
  const low=p.tgt&&p.tgt/2/(p.h/100)**2<18.5;
- if(p.goal==='cut'){if(minor)note='未满 18 岁不建议节食，这里按保持体重计算。';else if(bmi<18.5)note='你目前体重已偏低，不建议再减，这里按保持体重计算。';else k=Math.max(tdee*.85,bmr,p.sex==='m'?1500:1200)}
+ if(p.goal==='cut'||p.goal==='slow'){if(minor)note='未满 18 岁不建议节食，这里按保持体重计算。';else if(bmi<18.5)note='你目前体重已偏低，不建议再减，这里按保持体重计算。';else k=Math.max(tdee*(p.goal==='slow'?.9:.85),bmr,p.sex==='m'?1500:1200)}
  if(p.goal==='gain')k=tdee*1.1;
  if(low&&!minor)note+='目标体重低于健康范围（BMI 18.5），建议调高到 '+Math.ceil(18.5*(p.h/100)**2*2)+' 斤以上。';
  return{k:Math.round(k/10)*10,pr:Math.round(kg*(p.goal==='keep'?1.2:1.6)),bmi,bmr,tdee,note,minor}}
@@ -312,7 +312,7 @@ $('est').onclick=async()=>{const q=$('say').value.trim(),at=when(),s=$('slots').
  catch(e){if(!gone(e))toast(why(e))}finally{b.disabled=false;b.textContent='估算并记下'}};
 let ctl;$('stop').onclick=()=>ctl?.abort();
 $('ask').onclick=async()=>{const t=target(),p=S.main.profile||{},o=$('out');ctl=new AbortController();$('ask').disabled=true;$('stop').hidden=false;o.textContent='正在想…';
- const data={日期:key(cur()),是否今天:!off,现在几点:new Date().getHours(),体重记录斤:wl().slice(0,14).map(x=>[key(x.at),x.jin]),资料:{性别:{f:'女',m:'男'}[p.sex]||'未填',年龄:p.age||'未填',身高厘米:p.h||'未填',目标:{cut:'减脂',gain:'增肌',keep:'保持'}[p.goal]||'未填',目标体重斤:p.tgt||'未填'},每日参考:t?{千卡:t.k,蛋白质克:t.pr,提醒:t.note}:'资料不全',饮食:ml().map(m=>[m.slot,m.name,m.kcal+'千卡',m.pro+'克蛋白']),训练:tex().map(e=>[e.n,e.s,dayDoc().done?.[e.id]?'完成':'未完成']),其他运动:act().map(a=>[a.name,a.min+'分钟',a.note]),喝水杯数:num(dayDoc().water)};
+ const data={日期:key(cur()),是否今天:!off,现在几点:new Date().getHours(),体重记录斤:wl().slice(0,14).map(x=>[key(x.at),x.jin]),资料:{性别:{f:'女',m:'男'}[p.sex]||'未填',年龄:p.age||'未填',身高厘米:p.h||'未填',目标:{cut:'减脂',slow:'慢减脂，保精力',gain:'增肌',keep:'保持'}[p.goal]||'未填',目标体重斤:p.tgt||'未填'},每日参考:t?{千卡:t.k,蛋白质克:t.pr,提醒:t.note}:'资料不全',饮食:ml().map(m=>[m.slot,m.name,m.kcal+'千卡',m.pro+'克蛋白']),训练:tex().map(e=>[e.n,e.s,dayDoc().done?.[e.id]?'完成':'未完成']),其他运动:act().map(a=>[a.name,a.min+'分钟',a.note]),喝水杯数:num(dayDoc().water)};
  try{const r=await smp('你是谨慎、友善的健身和饮食教练。根据数据用中文给出具体可执行的建议，200 字以内，纯文本，不用 Markdown。没填的资料不要猜。不鼓励极端节食或过快减重；体重偏低或未满 18 岁时不要建议减重；涉及伤病建议就医。\n\n数据：'+JSON.stringify(data)+'\n\n问题：'+($('q').value.trim().slice(0,1000)||'请点评这一天，并告诉我接下来做什么。'),{signal:ctl.signal,onText:({text})=>o.textContent=text});o.textContent=r.text}
  catch(e){o.textContent=e?.text||'';if(e?.code!=='cancelled'&&!gone(e))o.textContent+=(e?.text?'\n\n':'')+why(e)}finally{$('ask').disabled=false;$('stop').hidden=true}};
 let today=key(Date.now());setInterval(()=>{const k=key(Date.now());if(k!==today){today=k;draw()}},60000);
