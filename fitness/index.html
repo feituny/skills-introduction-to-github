@@ -60,7 +60,7 @@ nav a[aria-current=page]{color:var(--ink);font-weight:700;box-shadow:inset 0 3px
 #map{background:#fff;border-radius:24px;padding:18px;color:#15171a;display:flex;gap:18px;align-items:center;margin-bottom:18px}
 #map svg{width:56%;max-width:270px;flex:none}#map text{fill:#5d6066;font-size:13px;text-anchor:middle}#map p{margin:0 0 8px}#map i{display:inline-block;width:12px;height:12px;border-radius:6px;margin-right:6px}
 dialog{border:0;padding:0;background:var(--bg);color:var(--ink);border-radius:28px;width:min(520px,calc(100vw - 24px));max-height:88vh;overflow:auto}dialog::backdrop{background:#000a}
-#stage{background:#fff;padding:12px}#stage svg{display:block;width:100%;max-height:44vh}.in{padding:18px 20px 22px}.in h2{margin-bottom:4px}.in h3{font-size:17px;margin:18px 0 4px}
+#stage{background:#fff;padding:12px}#stage text,.th text{font-size:11px;fill:#5d6066;text-anchor:middle}.th text{display:none}#stage svg{display:block;width:100%;max-height:44vh}.in{padding:18px 20px 22px}.in h2{margin-bottom:4px}.in h3{font-size:17px;margin:18px 0 4px}
 #chart{width:100%;height:220px;display:block}
 #chart text{font-size:13px;fill:var(--mut)}
 </style></head><body>
@@ -132,7 +132,7 @@ dialog{border:0;padding:0;background:var(--bg);color:var(--ink);border-radius:28
  <p class="mut">估算采用 Mifflin-St Jeor 公式，只供日常参考。孕期、哺乳期、有慢性病或正在服药，请先问医生。</p></div>
 </section>
 </main>
-<dialog id="mvd" aria-labelledby="mvn"><div id="stage"></div><div class="in"><h2 id="mvn"></h2><p class="mut" id="mvs"></p><div class="row" style="margin-bottom:14px"><button class="s" id="mvp">暂停</button><button id="mvx">关闭</button></div><p id="mvc"></p><div id="mvm"></div><h3>坚持练会有什么变化</h3><ul id="mvw"></ul>
+<dialog id="mvd" aria-labelledby="mvn"><div id="stage"></div><div class="in"><h2 id="mvn" tabindex="-1" autofocus style="outline:0"></h2><p class="mut" id="mvs"></p><div class="row" style="margin-bottom:14px"><button class="s" id="mvp">暂停</button><button id="mvx">关闭</button></div><p id="mvc"></p><div id="mvm"></div><h3>坚持练会有什么变化</h3><ul id="mvw"></ul>
 <div id="mvt"><h3>大概要多久</h3><ul><li><span class="g"><b>2–4 周</b><small>动作更稳、力气变大，主要是神经适应，外形还看不太出来。</small></span></li><li><span class="g"><b>6–8 周</b><small>肌肉开始增长，自己能感到更紧实。</small></span></li><li><span class="g"><b>12 周以上</b><small>照片对比能看出线条变化。前提是每周练到 2 次左右、慢慢加重量、蛋白质和睡眠跟上。</small></span></li></ul><p class="mut" style="margin-top:10px">每个人快慢不同，这里是一般情况。</p></div></div></dialog>
 <nav id="nav"><a href="#today">今天</a><a href="#train">训练</a><a href="#food">饮食</a><a href="#weight">体重</a><a href="#me">资料</a></nav>
 <div id="toast" role="status" hidden><span></span><button>撤销</button></div>
@@ -251,8 +251,11 @@ const st={p:[100,69],t:-90,a:[88,88],f:[100,140]},seat={p:[90,108],t:-90,f:[126,
 const MV=[
 [/收下巴/,'neck','','头水平往后收，像挤出双下巴，不要低头或仰头。停 5 秒。',{...st,p:[100,150],hx:9},{hx:-3},{vb:'62 62 80 56'}],
 [/推举/,'delt','tri','哑铃从耳朵旁往上推，收紧肚子，腰别往后弯，不耸肩。',{fr:1,p:[100,96],a:[40,-88],l:[62,90],tl:46,th:16,sh:30},{a:[-72,-92]},{db:1,seat:[100,103,22]}],
-[/飞鸟|侧平举/,'delt back','','俯身，手肘微弯，像张开翅膀往两边抬，别借力甩。',{fr:1,p:[100,69],a:[84,90],l:[86,90],tl:16,hd:9},{a:[2,8]},{db:1,bk:1}],
-[/Y ?字/,'back delt','','俯身，拇指朝上，双臂往斜前方抬成 Y 字。',{fr:1,p:[100,69],a:[84,90],l:[86,90],tl:16,hd:9},{a:[-52,-56]},{bk:1}],
+[/坐.*飞鸟/,'delt back','','坐在凳子边，上身往前俯，背挺直。手肘微弯，像张开翅膀往两边抬到肩膀高度，再慢慢放下。',{p:[52,106],t:-24,a:[88,94],al:1,f:[88,140]},{a:[100,100],al:.2},{db:1,seat:[44,113,18],two:[{fr:1,p:[215,104],tl:25,hd:5,a:[74,96],l:[60,90],th:15,sh:26},{a:[4,-6]},{db:1,seat:[215,110,20]}]}],
+[/飞鸟/,'delt back','','俯身，背挺直，膝盖微弯。手肘微弯，像张开翅膀往两边抬到肩膀高度，别借力甩。',{p:[56,72],t:-24,a:[88,94],al:1,f:[68,140]},{a:[100,100],al:.2},{db:1,two:[{fr:1,p:[215,69],tl:25,hd:5,a:[80,94],l:[86,90]},{a:[4,-6]},{db:1}]}],
+[/坐.*侧平举/,'delt','','坐直，收紧肚子，手肘微弯，往两边抬到肩膀高度，不耸肩，慢慢放下。',{fr:1,p:[100,96],tl:46,a:[72,80],l:[62,90],th:16,sh:30},{a:[2,-4]},{db:1,seat:[100,103,22]}],
+[/侧平举/,'delt','','身体站直，手肘微弯，往两边抬到肩膀高度，不耸肩，慢慢放下。',{fr:1,p:[100,69],tl:46,a:[80,86],l:[86,90]},{a:[2,-4]},{db:1}],
+[/Y ?字/,'back delt','','俯身，背挺直，拇指朝上，双臂往斜前方抬成 Y 字。',{p:[56,72],t:-24,a:[88,88],al:1,f:[68,140]},{a:[-28,-30],al:.85},{two:[{fr:1,p:[215,69],tl:25,hd:5,a:[80,94],l:[86,90]},{a:[-50,-54]},{}]}],
 [/臂屈伸|三头/,'tri','','上臂贴近耳朵不动，只弯曲和伸直手肘。',{...seat,a:[-88,-215]},{a:[-88,-92]},{db:1,seat:[86,115,22]}],
 [/腿弯举/,'ham','calf','大腿不动，用大腿后侧把小腿往下往后勾，慢慢还原。',{p:[80,88],t:-102,a:[60,20],l:[0,8]},{l:[0,112]},{seat:[86,96,26]}],
 [/腿举|倒蹬/,'quad glute','ham','脚掌全踩踏板，膝盖和脚尖同向，伸直时别锁死。',{p:[68,112],t:-135,a:[60,20],f:[112,88]},{f:[130,78]},{seat:[60,120,24],plate:1,toe:-70}],
@@ -317,6 +320,7 @@ function front(P,hue,o,bk,floor){const T=painter(hue),c=P.p,tl=P.tl,N=[c[0],c[1]
  g+=arms;if(o.bar)g+=`<path d="M${f1(hs[1][0]-12)} ${f1(hs[1][1])}H${f1(hs[0][0]+12)}M100 ${f1(hs[0][1])}V-26" stroke="#4a4e55" stroke-width="2.6"/>`;
  if(floor)g+=hs.map((h,i)=>T.db(h,0)+T.hand(h)).join('');return g}
 function fig(m,s,name){
+ if(m.o.two){const[A,b,o]=m.o.two;return fig({...m,o:{...m.o,two:0}},s,name)+fig({...m,A,B:{...A,...b},o},s,name).replace('M6.0 147.0L194.0 147.0','M150 147L284 147')+'<text x="72" y="-10">侧面</text><text x="215" y="-10">正面</text>'}
  const mix=(a,b)=>Array.isArray(a)?a.map((v,i)=>v+(b[i]-v)*s):a+(b-a)*s,P={};for(const k in m.A)P[k]=mix(m.A[k],m.B[k]);
  const o=m.o,hue=k=>m.m.includes(k)?1:m.x.includes(k)?2:0,T=painter(hue),G='#c3c8cf',L=(a,b,w,c)=>`<path d="M${f1(a[0])} ${f1(a[1])}L${f1(b[0])} ${f1(b[1])}" stroke="${c}" stroke-width="${w}"/>`;
  const ik=(a,b,l1,l2,g)=>{const dx=b[0]-a[0],dy=b[1]-a[1],d=Math.min(Math.hypot(dx,dy)||1,l1+l2-.1),t=Math.atan2(dy,dx),q=Math.acos(Math.max(-1,Math.min(1,(l1*l1+d*d-l2*l2)/(2*l1*d))))*g;return[[a[0]+Math.cos(t+q)*l1,a[1]+Math.sin(t+q)*l1],[a[0]+Math.cos(t)*d,a[1]+Math.sin(t)*d]]};
@@ -325,7 +329,7 @@ function fig(m,s,name){
  const hold=o.db||(o.dbif&&/哑铃|高脚杯/.test(name));
  if(P.fr)return g+front(P,hue,o,o.bk,hold);
  const p=P.p,S=on(p,P.t,48),H=on(S,P.t,17);H[0]+=P.hx||0;
- const leg=(q,l,ft)=>l?(k=>[k,on(k,l[1],36),l[1]])(on(q,l[0],36)):ik(q,ft,36,36,-1),arm=(q,a,h)=>a?(e=>[e,on(e,a[1],23)])(on(q,a[0],25)):ik(q,h,25,23,P.eb?-1:1);
+ const leg=(q,l,ft)=>l?(k=>[k,on(k,l[1],36),l[1]])(on(q,l[0],36)):ik(q,ft,36,36,-1),arm=(q,a,h)=>a?(e=>[e,on(e,a[1],23*(P.al??1))])(on(q,a[0],25*(P.al??1))):ik(q,h,25,23,P.eb?-1:1);
  const toe=(l,v)=>l?(l[1]>=170?l[1]-12:l[1]-90):v??o.toe??0,ang=(a,b)=>Math.atan2(b[1]-a[1],b[0]-a[0])/R;
  if(o.lean)g+=L([p[0]+4,p[1]+9],[S[0]-14,S[1]+2],6,'#33363d');
  /* 远侧手脚 */
@@ -342,7 +346,7 @@ function fig(m,s,name){
  g+=T.cloth(shape(p,S,-1,[[-.14,5.4,7.6],[.02,7.6,10.4],[.16,7.4,9]]))+T.cloth(shape(p,k,1,[[-.14,6.4,7.6],[.1,8,8.8],[.3,8.2,8.2]]))+T.mus(on(gl,P.t,-8),on(gl,P.t,8),-1,0,1,-.4,5.6,'glute',1);
  g+=T.skin(e,h,1,'fa')+T.skin(S,e,1,'ua')+T.mus(S,e,1,.26,.92,-2,1.8,'tri')+T.mus(S,e,1,.28,.92,2,1.8,'bi')+T.mus(S,e,1,-.18,.44,0,4.3,'delt')+T.mus(e,h,1,.02,.7,.6,2,'arm');
  if(hold)g+=T.db(h,o.da??ang(e,h)+90);return g+T.hand(h)}
-const svg=(m,s,n)=>`<svg viewBox="${m.o.vb||'0 -26 200 178'}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${fig(m,s,n)}</svg>`;
+const svg=(m,s,n)=>`<svg viewBox="${m.o.vb||(m.o.two?'0 -26 294 178':'0 -26 200 178')}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${fig(m,s,n)}</svg>`;
 /* 人体图：红色为已练到，淡红为计划中 */
 function body(done,todo){const hue=k=>done.has(k)?1:todo.has(k)?3:0,P={p:[0,96],tl:46,a:[72,80],l:[86,91]};return`<svg viewBox="0 0 176 190" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="练到的部位"><g transform="translate(44 0)">${front(P,hue,{},0)}</g><g transform="translate(132 0)">${front(P,hue,{},1)}</g><text x="44" y="187">正面</text><text x="132" y="187">背面</text></svg>`}
 let rid=0;const still=matchMedia('(prefers-reduced-motion:reduce)');
