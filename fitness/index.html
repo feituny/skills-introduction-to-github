@@ -2,7 +2,7 @@
 <html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>健身记录</title>
-<meta name="claude:search" content="中文健身记录小程序：记录体重（斤）、每周训练计划打卡、动作动画和练到的肌肉、每日饮食热量和蛋白质、喝水，并给出建议。首屏是一块体重秤的黑色玻璃屏和蓝色数码管读数，下面分今天、训练、饮食、体重、资料几页。Fitness tracker, weight log, workout plan, calorie and meal diary.">
+<meta name="claude:search" content="中文健身记录小程序：记录体重（斤）、每周训练计划打卡、动作动画和练到的肌肉、每日饮食热量和蛋白质、喝水，并给出建议。首屏是一块体重秤的黑色玻璃屏和蓝色数码管读数，下面分今天、训练、统计、饮食、体重、资料几页，统计页有 12 周训练日历和各部位组数。Fitness tracker, weight log, workout plan, calorie and meal diary.">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#f3f2ee,#191a1b);--card:light-dark(#fff,#242628);--ink:light-dark(#15171a,#f1f1ee);--mut:light-dark(#5d6066,#a9adb2);--line:light-dark(#dcdad3,#3a3d40);--btn:light-dark(#15171a,#f1f1ee);--btnt:light-dark(#fff,#15171a);--blue:light-dark(#1f5fd6,#8dbcff);--ok:light-dark(#138a53,#4fdc98);--track:light-dark(#e6e4dd,#35383b);--hot:light-dark(#c93c1c,#ff8a6e)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -61,6 +61,14 @@ nav a[aria-current=page]{color:var(--ink);font-weight:700;box-shadow:inset 0 3px
 #map svg{width:56%;max-width:270px;flex:none}#map text{fill:#5d6066;font-size:13px;text-anchor:middle}#map p{margin:0 0 8px}#map i{display:inline-block;width:12px;height:12px;border-radius:6px;margin-right:6px}
 dialog{border:0;padding:0;background:var(--bg);color:var(--ink);border-radius:28px;width:min(520px,calc(100vw - 24px));max-height:88vh;overflow:auto}dialog::backdrop{background:#000a}
 #stage{background:#fff;padding:12px}#stage text,.th text{font-size:11px;fill:#5d6066;text-anchor:middle}.th text{display:none}#stage svg{display:block;width:100%;max-height:44vh}.in{padding:18px 20px 22px}.in h2{margin-bottom:4px}.in h3{font-size:17px;margin:18px 0 4px}
+.sum{display:grid;grid-template-columns:1fr 1fr;gap:8px 20px;max-width:460px;margin-bottom:18px}.sum b{display:block;font-size:30px;line-height:1.15;font-variant-numeric:tabular-nums}.sum span{font-size:14px;color:var(--mut)}
+#p-stats{--s1:light-dark(#1f5fd6,#5c97ee);--s2:light-dark(#c93c1c,#ee6a4a)}
+#cal{display:grid;grid-template-columns:22px repeat(12,minmax(0,1fr));gap:4px;max-width:460px;align-items:center;font-size:13px;color:var(--mut)}
+#cal button{position:relative;min-height:0;width:100%;aspect-ratio:1;padding:0;border:0;border-radius:6px;background:color-mix(in oklab,var(--s1) var(--v),var(--track))}
+#cal button[aria-pressed=true]{outline:3px solid var(--ink);outline-offset:1px}#cal .f{aspect-ratio:1;border:1px dashed var(--line);border-radius:6px}
+#cal u,.lg u{width:10px;height:10px;border-radius:50%;background:var(--s2);border:2px solid var(--card);box-sizing:content-box}#cal u{position:absolute;right:1px;bottom:1px}
+.lg{display:flex;align-items:center;gap:5px;margin:12px 0;font-size:14px;color:var(--mut)}.lg i{width:14px;height:14px;border-radius:4px;background:color-mix(in oklab,var(--s1) var(--v),var(--track))}
+.pt{display:grid;grid-template-columns:44px minmax(0,1fr) 84px;gap:12px;align-items:center;padding:8px 0}.pt i{height:12px;border-radius:6px;background:var(--track);overflow:hidden}.pt i::before{content:"";display:block;height:100%;width:var(--w);background:var(--c);border-radius:6px}.pt b{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
 #chart{width:100%;height:220px;display:block}
 #chart text{font-size:13px;fill:var(--mut)}
 </style></head><body>
@@ -103,6 +111,15 @@ dialog{border:0;padding:0;background:var(--bg);color:var(--ink);border-radius:28
   <p class="mut" style="margin-top:16px">力量动作留 2 次左右余力；连续两次都能轻松做满，再加次数或重量。出现关节刺痛、胸闷或头晕就停下。</p></div>
 </section>
 
+<section id="p-stats" class="two" hidden>
+ <div><h2>训练日历，近 12 周</h2><div class="sum" id="ssum"></div><div id="cal"></div>
+  <div class="lg">少<i style="--v:0%"></i><i style="--v:30%"></i><i style="--v:53%"></i><i style="--v:76%"></i><i style="--v:100%"></i>多<u style="margin-left:14px"></u>有氧</div>
+  <p id="cday" aria-live="polite"></p></div>
+ <div><h2>各部位练了几组</h2><div class="chips" id="span"><button class="s" data-w="1">本周</button><button class="s" data-w="4">近 4 周</button></div>
+  <div id="parts"></div><p id="miss" style="margin-top:14px"></p>
+  <p class="mut">只算动作主要练到的部位；一个动作主练两处，两处都会算。热身、拉伸和测试不算。每周从周一开始。</p></div>
+</section>
+
 <section id="p-food" class="two" hidden>
  <div><h2>记一笔</h2>
   <div class="chips" id="slots"></div>
@@ -134,7 +151,7 @@ dialog{border:0;padding:0;background:var(--bg);color:var(--ink);border-radius:28
 </main>
 <dialog id="mvd" aria-labelledby="mvn"><div id="stage"></div><div class="in"><h2 id="mvn" tabindex="-1" autofocus style="outline:0"></h2><p class="mut" id="mvs"></p><div class="row" style="margin-bottom:14px"><button class="s" id="mvp">暂停</button><button id="mvx">关闭</button></div><p id="mvc"></p><div id="mvm"></div><h3>坚持练会有什么变化</h3><ul id="mvw"></ul>
 <div id="mvt"><h3>大概要多久</h3><ul><li><span class="g"><b>2–4 周</b><small>动作更稳、力气变大，主要是神经适应，外形还看不太出来。</small></span></li><li><span class="g"><b>6–8 周</b><small>肌肉开始增长，自己能感到更紧实。</small></span></li><li><span class="g"><b>12 周以上</b><small>照片对比能看出线条变化。前提是每周练到 2 次左右、慢慢加重量、蛋白质和睡眠跟上。</small></span></li></ul><p class="mut" style="margin-top:10px">每个人快慢不同，这里是一般情况。</p></div></div></dialog>
-<nav id="nav"><a href="#today">今天</a><a href="#train">训练</a><a href="#food">饮食</a><a href="#weight">体重</a><a href="#me">资料</a></nav>
+<nav id="nav"><a href="#today">今天</a><a href="#train">训练</a><a href="#stats">统计</a><a href="#food">饮食</a><a href="#weight">体重</a><a href="#me">资料</a></nav>
 <div id="toast" role="status" hidden><span></span><button>撤销</button></div>
 <script>
 {
@@ -287,6 +304,38 @@ const MV=[
 [/热身|走|跑|爬|椭圆|单车/,'heart','glute calf quad','保持还能说话的强度，身体别趴在扶手上。',{p:[100,68],t:-86,a:[60,20],a2:[125,80],l:[64,92],l2:[108,124]},{a:[125,80],a2:[60,20],l:[108,124],l2:[64,92]},{slope:1}]
 ].map(([re,m,x,cue,A,b,o])=>({re,m:m.split(' '),x:x?x.split(' '):[],cue,A,B:{...A,...b},o}));
 const mv=n=>MV.find(m=>m.re.test(n));
+/* 统计：把打卡和运动记录换算成各部位组数、有氧分钟 */
+const PT={胸:['chest'],背:['back'],肩:['delt'],臀腿:['glute','quad','ham','calf'],手臂:['bi','tri'],核心:['abs','low']};
+const EXT=[[/蚌/,'臀腿'],[/提踵|踮脚/,'臀腿']];
+const setsOf=t=>{t=String(t??'');let m;if(m=t.match(/(\d+)\s*组/))return Math.min(20,+m[1]);if(m=t.match(/(\d+)\s*[×xX*]\s*(?:每侧\s*)?\d/))return Math.min(20,+m[1]);if(m=t.match(/\d+(?:\s*[\/、]\s*\d+)+/))return m[0].split(/[\/、]/).length;return 1};
+const minOf=t=>{const m=String(t??'').match(/(\d+)(?:\s*[–-]\s*\d+)?\s*分钟/);return m?+m[1]:0};
+function stat(){const D={},day=k=>D[k]??={e:{},c:{},pose:false,n:[]};
+ const add=(k,src,name,txt,min)=>{name=String(name??'');if(/测试|热身/.test(name))return;const d=day(k);
+  if(/体态|收下巴|靠墙/.test(name)){if(/体态/.test(name))d.pose=true;return}
+  const x=EXT.find(q=>q[0].test(name)),m=x?null:mv(name);if(!x&&!m){d.n.push(name);return}
+  if(m&&m.m[0]==='flex')return;
+  d.n.push(name);const id=x?x[1]+x[0]:String(m.re),heart=m&&m.m[0]==='heart',o=heart?d.c:d.e;
+  const q=o[id]??={plan:0,act:0,p:x?[x[1]]:Object.keys(PT).filter(p=>PT[p].some(i=>m.m.includes(i)))};q[src]+=heart?(min||minOf(txt)):setsOf(txt)};
+ const pl={};plan().days.forEach(d=>d.x.forEach(e=>pl[e.id]=e.s));
+ for(const k in S.days){const d=S.days[k];for(const i in d.done||{})add(k,'plan',d.done[i],d.sets?.[i]??pl[i],0)}
+ for(const a of Object.values(S.acts))add(key(num(a.at)),'act',a.name,a.note,num(a.min));
+ // 同一天同一动作既打卡又手动记录时，只取较大的一个
+ for(const k in D){const d=D[k];d.p={};d.sets=0;d.min=0;for(const q of Object.values(d.e)){const v=Math.max(q.plan,q.act);d.sets+=v;for(const p of q.p)d.p[p]=(d.p[p]||0)+v}for(const q of Object.values(d.c))d.min+=Math.max(q.plan,q.act);d.on=d.sets>0||d.min>0||Object.keys(d.c).length>0;d.n=[...new Set(d.n)]}
+ return D}
+let cspan=1,cpick='';
+function stats(){const D=stat(),t=new Date();t.setHours(12,0,0,0);const dk=n=>{const d=new Date(t);d.setDate(d.getDate()+n);return key(d)},wd=(t.getDay()+6)%7,tk=dk(0),wk=(w,f)=>{let v=0;for(let i=0;i<7;i++){const n=i-wd-7*w;if(n<=0)v+=f(D[dk(n)]||{})}return v};
+ let run=0;for(let w=wk(0,d=>+!!d.on)?0:1;w<13&&wk(w,d=>+!!d.on);w++)run++;
+ let m30=0;for(let i=0;i<30;i++)m30+=+!!D[dk(-i)]?.on;
+ $('ssum').innerHTML=[[wk(0,d=>+(d.sets>0)),'本周力量天数'],[wk(0,d=>+!!d.pose),'本周体态练习天数'],[run,'连续训练周数'],[m30,'近 30 天训练天数']].map(([a,b])=>`<div><b>${a}</b><span>${b}</span></div>`).join('');
+ const lab=k=>{const[,m,d]=k.split('-');return+m+'月'+ +d+'日'},desc=k=>{const d=D[k];return!d||!d.on&&!d.pose&&!d.n.length?'没有训练记录':[d.sets?'力量 '+d.sets+' 组':'',d.min?'有氧 '+Math.round(d.min)+' 分钟':'',d.pose?'做了体态练习':'',d.n.join('、')].filter(Boolean).join('，')};
+ if(!cpick)cpick=tk;let h='';
+ for(let i=0;i<7;i++){h+=`<span>${WD[(i+1)%7]}</span>`;for(let w=11;w>=0;w--){const n=i-wd-7*w;if(n>0){h+='<span class="f"></span>';continue}const k=dk(n),d=D[k]||{},v=d.sets||0;h+=`<button data-k="${k}" aria-pressed="${k===cpick}" aria-label="${lab(k)}，${esc(desc(k))}" title="${lab(k)}，${esc(desc(k))}" style="--v:${v?v<5?30:v<10?53:v<15?76:100:0}%">${d.c&&Object.keys(d.c).length?'<u></u>':''}</button>`}}
+ $('cal').innerHTML=h;$('cday').textContent=(cpick===tk?'今天':lab(cpick))+'：'+desc(cpick);
+ for(const b of $('span').children)b.setAttribute('aria-pressed',+b.dataset.w===cspan);
+ const tot=f=>{let v=0;for(let w=0;w<cspan;w++)v+=wk(w,f);return v},P=Object.keys(PT).map(p=>[p,tot(d=>d.p?.[p]||0)]),mx=Math.max(10,...P.map(p=>p[1])),mi=Math.round(tot(d=>d.min||0)),goal=150*cspan,row=(a,w,c,b)=>`<div class="pt"><span>${a}</span><i style="--w:${w}%;--c:${c}"></i><b>${b}</b></div>`;
+ $('parts').innerHTML=P.map(([p,v])=>row(p,v/mx*100,'var(--s1)',v?v+' 组':'—')).join('')+row('有氧',Math.min(100,mi/goal*100),'var(--s2)',mi+' 分钟');
+ const no=P.filter(p=>!p[1]).map(p=>p[0]),sp=cspan===1?'本周':'近 4 周';
+ $('miss').innerHTML=(no.length?`${sp}还没练：<b>${no.join('、')}</b>。`:`${sp}每个部位都练到了。`)+`有氧条按每周 150 分钟画，慢慢加，身体不舒服时不用赶。`}
 const names=k=>k.map(i=>MU[i][0]).join('、');
 const R=Math.PI/180,on=(a,d,l)=>[a[0]+Math.cos(d*R)*l,a[1]+Math.sin(d*R)*l],f1=v=>v.toFixed(1);
 /* 沿 a→b 按 [位置, 前侧宽, 后侧宽] 生成平滑轮廓 */
@@ -394,6 +443,7 @@ function draw(){
  $('acts').innerHTML=act().map(x=>`<li>${pic(x.name,x.note)}<button class="n" data-n="${esc(x.name)}" data-s="${esc(x.note)}">${esc(x.name)}<small>${inf(x.name,x.note)}</small></button><b>${mt(x)}</b><button class="x" data-r="${esc(x.id)}" aria-label="删除 ${esc(x.name)}">×</button></li>`).join('')||'<li>还没有记录。</li>';
  $('tnote').textContent=same?'做完一项就勾选。点动作图看动画和训练效果。':'打卡只能在对应的那一天，用右上角的日期切换。';
  $('tpl').innerHTML=Object.keys(T).map(q=>`<button class="s" data-p="${q}" aria-pressed="${plan().tpl===q}">${T[q][0]}</button>`).join('');
+ stats();
  // 饮食
  const h=new Date().getHours(),sl=slot||(h<10?'早餐':h<15?'午餐':h>=17&&h<21?'晚餐':'加餐');
  $('slots').innerHTML=['早餐','午餐','晚餐','加餐'].map(s=>`<button class="s" aria-pressed="${s===sl}">${s}</button>`).join('');$('slots').dataset.v=sl;
@@ -412,7 +462,7 @@ const ro=new ResizeObserver(()=>chart());ro.observe($('chart'));
 function foods(){const q=$('find').value.trim(),l=FOODS.filter(f=>f[0].includes(q));$('foods').innerHTML=(q?l:l.slice(0,12)).map(f=>`<button class="s" data-f="${FOODS.indexOf(f)}">${f[0]} <span class="mut">${f[1]}</span></button>`).join('')||'<span class="mut">没找到，可以在下面自己填。</span>'}
 const PF={sex:'sex',age:'age',hgt:'h',goal:'goal',tgt:'tgt',act:'act'};
 function fill(){const p=S.main.profile;if(p)for(const i in PF)if(p[PF[i]]!=null)$(i).value=p[PF[i]]}
-function route(){const n=['today','train','food','weight','me'].includes(location.hash.slice(1))?location.hash.slice(1):'today';for(const a of $('nav').children){const i=a.hash.slice(1);$('p-'+i).hidden=i!==n;if(i===n)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')}if(shown&&shown!==n)scrollTo(0,0);shown=n;chart()}
+function route(){const n=['today','train','stats','food','weight','me'].includes(location.hash.slice(1))?location.hash.slice(1):'today';for(const a of $('nav').children){const i=a.hash.slice(1);$('p-'+i).hidden=i!==n;if(i===n)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')}if(shown&&shown!==n)scrollTo(0,0);shown=n;chart()}
 addEventListener('hashchange',route);
 
 /* 操作 */
@@ -423,10 +473,12 @@ const setDay=f=>{const d=structuredClone(dayDoc());d.done??={};f(d);put('days',k
 $('wplus').onclick=()=>setDay(d=>d.water=num(d.water)+1);$('wminus').onclick=()=>setDay(d=>d.water=Math.max(0,num(d.water)-1));
 $('wk').onclick=e=>{const b=e.target.closest('button');if(b){wday=+b.dataset.d;draw()}};
 $('swap').onchange=e=>{const v=e.target.value;setDay(d=>{if(v==='')delete d.wd;else d.wd=+v});draw()};
+$('cal').onclick=e=>{const b=e.target.closest('button');if(b){const f=document.activeElement===b;cpick=b.dataset.k;stats();if(f)$('cal').querySelector('[aria-pressed=true]').focus()}};
+$('span').onclick=e=>{const w=+e.target.dataset.w;if(w){cspan=w;stats()}};
 $('fa').onsubmit=e=>{e.preventDefault();const n=$('an').value.trim();if(n&&put('acts',nid(),{name:n,min:num($('am').value),note:$('ao').value.trim(),at:when()})){e.target.reset();toast('已记下：'+n)}};
 $('acts').onclick=e=>{if(e.target.dataset.r)drop('acts',e.target.dataset.r,'已删除')};
 const setPlan=f=>{const o=S.main.plan,p=structuredClone(plan());f(p);return put('main','plan',p)&&(()=>put('main','plan',o||null))};
-$('exs').onchange=e=>{const i=e.target.dataset.t,x=tex().find(q=>q.id===i);if(x)setDay(d=>{if(e.target.checked)d.done[i]=x.n;else delete d.done[i]});draw()};
+$('exs').onchange=e=>{const i=e.target.dataset.t,x=tex().find(q=>q.id===i);if(x)setDay(d=>{if(e.target.checked){d.done[i]=x.n;(d.sets??={})[i]=x.s||''}else{delete d.done[i];if(d.sets)delete d.sets[i]}});draw()};
 $('exs').onclick=e=>{const i=e.target.dataset.r;if(!i)return;const u=setPlan(p=>p.days.forEach(d=>d.x=d.x.filter(q=>q.id!==i)));if(u)toast('已从计划删除',u)};
 $('tpl').onclick=e=>{const q=e.target.dataset.p;if(!q)return;const o=S.main.plan;if(put('main','plan',mk(q)))toast('已换成'+T[q][0]+'计划',()=>put('main','plan',o||null))};
 $('fex').onsubmit=e=>{e.preventDefault();const n=$('exn').value.trim(),wd=wday===null||wday===cur().getDay()?twd():wday;if(n&&setPlan(p=>p.days[wd].x.push({id:nid(),n,s:$('exs2').value.trim()})))e.target.reset()};
